@@ -60,7 +60,7 @@ const Login = () => {
                                 <label htmlFor="login-password" className="login-label">
                                     Password
                                 </label>
-                                <button type="button" className="forgot-link">
+                                <button type="button" className="forgot-link" onClick={() => navigate("/forgot-password")}>
                                     Forgot password?
                                 </button>
                             </div>
@@ -109,7 +109,7 @@ const Login = () => {
 
                     <p className="login-signup-text">
                         Don't have an account?{" "}
-                        <button type="button" className="signup-link">
+                        <button type="button" className="signup-link" onClick={() => navigate("/signup")}>
                             Sign up
                         </button>
                     </p>
