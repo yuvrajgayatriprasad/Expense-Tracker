@@ -30,7 +30,7 @@ export function BudgetAlert({ spent, budget, percentage, isOver, isNear }: Props
       </div>
       <div className="flex justify-between text-sm mb-2">
         <span className="text-muted-foreground">
-          ${spent.toFixed(2)} of ${budget.toFixed(0)}
+          ₹{spent.toFixed(2)} of ₹{budget.toFixed(0)}
         </span>
         <span className={cn(
           "font-mono font-semibold",
@@ -52,7 +52,7 @@ export function BudgetAlert({ spent, budget, percentage, isOver, isNear }: Props
       />
       {isOver && (
         <p className="text-xs text-destructive mt-2 font-medium">
-          ⚠️ You've exceeded your budget by ${(spent - budget).toFixed(2)}
+          ⚠️ You've exceeded your budget by ₹{(spent - budget).toFixed(2)}
         </p>
       )}
       {isNear && (

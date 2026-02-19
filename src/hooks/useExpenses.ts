@@ -3,7 +3,7 @@ import { Expense, generateSampleExpenses } from "@/lib/expense-data";
 
 export function useExpenses() {
   const [expenses, setExpenses] = useState<Expense[]>(() => generateSampleExpenses());
-  const [monthlyBudget, setMonthlyBudget] = useState(2000);
+  const [monthlyBudget, setMonthlyBudget] = useState(50000);
 
   const addExpense = useCallback((expense: Omit<Expense, "id">) => {
     setExpenses((prev) =>
@@ -53,7 +53,7 @@ export function useExpenses() {
     const map: Record<string, number> = {};
     const last30 = new Date();
     last30.setDate(last30.getDate() - 29);
-    
+
     for (let i = 0; i < 30; i++) {
       const d = new Date(last30);
       d.setDate(d.getDate() + i);

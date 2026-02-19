@@ -1,4 +1,4 @@
-import { DollarSign, TrendingDown, Calendar, Download } from "lucide-react";
+import { IndianRupee, TrendingDown, Calendar, Download, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useExpenses } from "@/hooks/useExpenses";
 import { StatCard } from "@/components/StatCard";
@@ -8,8 +8,10 @@ import { CategoryChart } from "@/components/CategoryChart";
 import { BudgetAlert } from "@/components/BudgetAlert";
 import { ExpenseList } from "@/components/ExpenseList";
 import { exportToCSV } from "@/lib/expense-data";
+import { useNavigate } from "react-router-dom";
 
 const Index = () => {
+  const navigate = useNavigate();
   const {
     expenses,
     monthlyExpenses,
@@ -36,7 +38,7 @@ const Index = () => {
           <div>
             <h1 className="text-xl font-bold tracking-tight flex items-center gap-2">
               <span className="inline-block bg-primary text-primary-foreground rounded-lg p-1.5">
-                <DollarSign className="h-4 w-4" />
+                <IndianRupee className="h-4 w-4" />
               </span>
               ExpenseIQ
             </h1>
@@ -53,6 +55,15 @@ const Index = () => {
               Export CSV
             </Button>
             <AddExpenseDialog onAdd={addExpense} />
+            <Button
+              variant="ghost"
+              size="sm"
+              className="gap-1.5 text-xs text-muted-foreground hover:text-destructive"
+              onClick={() => navigate("/login")}
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              Logout
+            </Button>
           </div>
         </div>
       </header>
@@ -63,21 +74,21 @@ const Index = () => {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <StatCard
             title="Spent This Month"
-            value={`$${totalThisMonth.toFixed(2)}`}
+            value={`₹${totalThisMonth.toFixed(2)}`}
             subtitle={`${monthlyExpenses.length} transactions`}
-            icon={<DollarSign className="h-5 w-5" />}
+            icon={<IndianRupee className="h-5 w-5" />}
             variant={isOverBudget ? "danger" : "primary"}
           />
           <StatCard
             title="Daily Average"
-            value={`$${avgDaily.toFixed(2)}`}
+            value={`₹${avgDaily.toFixed(2)}`}
             subtitle="Per day this month"
             icon={<TrendingDown className="h-5 w-5" />}
           />
           <StatCard
             title="Remaining Budget"
-            value={`$${Math.max(0, monthlyBudget - totalThisMonth).toFixed(2)}`}
-            subtitle={`of $${monthlyBudget} budget`}
+            value={`₹${Math.max(0, monthlyBudget - totalThisMonth).toFixed(2)}`}
+            subtitle={`of ₹${monthlyBudget} budget`}
             icon={<Calendar className="h-5 w-5" />}
             variant={isOverBudget ? "danger" : isNearBudget ? "warning" : "default"}
           />

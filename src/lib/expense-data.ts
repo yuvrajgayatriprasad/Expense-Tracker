@@ -47,11 +47,11 @@ export function generateSampleExpenses(): Expense[] {
   const now = new Date();
   const expenses: Expense[] = [];
   const descriptions: Record<string, string[]> = {
-    "Food & Dining": ["Grocery store", "Coffee shop", "Restaurant dinner", "Lunch takeout"],
-    Transportation: ["Gas station", "Uber ride", "Bus pass", "Parking"],
-    Shopping: ["Amazon order", "Clothing store", "Electronics", "Home decor"],
-    Entertainment: ["Netflix", "Movie tickets", "Concert", "Spotify"],
-    "Bills & Utilities": ["Electricity bill", "Internet", "Water bill", "Phone plan"],
+    "Food & Dining": ["Swiggy order", "Chai & snacks", "Restaurant dinner", "Zomato lunch"],
+    Transportation: ["Petrol", "Ola cab", "Metro card", "Parking"],
+    Shopping: ["Flipkart order", "Clothing store", "Electronics", "Home decor"],
+    Entertainment: ["Netflix", "Movie tickets", "IPL match", "Spotify"],
+    "Bills & Utilities": ["Electricity bill", "Jio recharge", "Water bill", "DTH plan"],
     Health: ["Pharmacy", "Gym membership", "Doctor visit", "Vitamins"],
     Education: ["Online course", "Books", "Workshop", "Supplies"],
     Travel: ["Hotel booking", "Flight ticket", "Travel insurance", "Souvenirs"],
@@ -66,7 +66,7 @@ export function generateSampleExpenses(): Expense[] {
     const descs = descriptions[cat] || ["Expense"];
     expenses.push({
       id: crypto.randomUUID(),
-      amount: Math.round((Math.random() * 150 + 5) * 100) / 100,
+      amount: Math.round((Math.random() * 4900 + 100) * 100) / 100,
       category: cat,
       description: descs[Math.floor(Math.random() * descs.length)],
       date: date.toISOString(),

@@ -35,7 +35,7 @@ export function ExpenseList({ expenses, onDelete }: Props) {
               </div>
               <div className="flex items-center gap-3">
                 <span className="font-mono font-semibold text-sm">
-                  -${expense.amount.toFixed(2)}
+                  -₹{expense.amount.toFixed(2)}
                 </span>
                 <Button
                   variant="ghost"
